@@ -14,3 +14,4 @@ dist/
 
 # Editor settings
 .vscode/
+node_modules

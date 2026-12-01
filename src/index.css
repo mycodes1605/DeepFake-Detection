@@ -1,0 +1,146 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  html {
+    font-family: 'Inter', sans-serif;
+    background-color: #070F24;
+    color: #F6E9DC;
+  }
+
+  h1, h2, h3, h4, h5, h6 {
+    font-family: 'Playfair Display', serif;
+  }
+
+  :focus-visible {
+    outline: 2px solid #D9792F;
+    outline-offset: 3px;
+    border-radius: 4px;
+  }
+
+  ::selection {
+    background: rgba(217, 121, 47, 0.35);
+    color: #F6E9DC;
+  }
+
+  ::-webkit-scrollbar {
+    width: 6px;
+  }
+  ::-webkit-scrollbar-track {
+    background: #0B1733;
+  }
+  ::-webkit-scrollbar-thumb {
+    background: #1C3466;
+    border-radius: 3px;
+  }
+  ::-webkit-scrollbar-thumb:hover {
+    background: #D9792F;
+  }
+}
+
+@layer utilities {
+  .copper-text {
+    background: linear-gradient(135deg, #B85F22 0%, #F0B48A 100%);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+  }
+
+  .page-bg {
+    background-color: #070F24;
+    background-image:
+      radial-gradient(ellipse at top left, rgba(217,121,47,0.10) 0%, transparent 55%),
+      radial-gradient(ellipse at bottom right, rgba(217,121,47,0.07) 0%, transparent 55%);
+  }
+
+  .section-bg {
+    background-color: #0B1733;
+    background-image:
+      radial-gradient(ellipse at top right, rgba(217,121,47,0.07) 0%, transparent 50%),
+      radial-gradient(ellipse at bottom left,  rgba(217,121,47,0.05) 0%, transparent 50%);
+  }
+
+  .card {
+    background-color: #12244A;
+    border: 1px solid #1C3466;
+    border-radius: 1rem;
+    box-shadow: 0 4px 24px rgba(7,15,36,0.6);
+  }
+
+  .btn-copper {
+    background: linear-gradient(135deg, #B85F22 0%, #E8935A 60%, #F0B48A 100%);
+    color: #070F24;
+    font-weight: 600;
+    font-family: 'Inter', sans-serif;
+    transition: box-shadow 0.2s, transform 0.15s, filter 0.2s;
+  }
+
+  .btn-copper:hover {
+    box-shadow: 0 0 20px rgba(217,121,47,0.45);
+    filter: brightness(1.08);
+    transform: translateY(-1px);
+  }
+
+  .btn-copper:active {
+    transform: translateY(0);
+    filter: brightness(0.96);
+  }
+
+  .btn-outline {
+    border: 1.5px solid #D9792F;
+    color: #E8935A;
+    font-weight: 500;
+    font-family: 'Inter', sans-serif;
+    transition: background 0.2s, box-shadow 0.2s, color 0.2s;
+  }
+
+  .btn-outline:hover {
+    background: rgba(217,121,47,0.12);
+    box-shadow: 0 0 14px rgba(217,121,47,0.25);
+    color: #F0B48A;
+  }
+
+  .nav-link {
+    color: #A9B4CC;
+    font-size: 0.9rem;
+    font-weight: 500;
+    transition: color 0.2s;
+    position: relative;
+  }
+
+  .nav-link::after {
+    content: '';
+    position: absolute;
+    left: 0;
+    bottom: -3px;
+    width: 0;
+    height: 2px;
+    background: linear-gradient(90deg, #B85F22, #F0B48A);
+    border-radius: 2px;
+    transition: width 0.25s ease;
+  }
+
+  .nav-link:hover {
+    color: #E8935A;
+  }
+
+  .nav-link:hover::after,
+  .nav-link.active::after {
+    width: 100%;
+  }
+
+  .nav-link.active {
+    color: #E8935A;
+  }
+
+  .gauge-track {
+    stroke: #1C3466;
+    stroke-linecap: round;
+  }
+
+  .gauge-fill {
+    stroke-linecap: round;
+    transition: stroke-dashoffset 1s ease;
+  }
+}
